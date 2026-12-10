@@ -174,6 +174,7 @@ tea:()=>bg('#CFE3EA')+karst(-10,140,150,90,'#9DB8A8')+karst(220,140,190,110,'#7F
 bus:()=>bg('#F4E1C1')+R(0,180,400,60,'#5E6470')+`<g fill="#fff" opacity=".8">${[0,1,2,3,4].map(i=>`<rect x="${10+i*85}" y="212" width="45" height="5" rx="2"/>`).join('')}</g><g transform="translate(60 80)"><rect width="280" height="100" rx="14" fill="${P.red}"/><rect x="0" y="62" width="280" height="10" fill="#fff" opacity=".8"/>${[0,1,2,3,4,5].map(i=>`<rect x="${14+i*40}" y="14" width="32" height="34" rx="4" fill="#BFE1F2"/>`).join('')}<rect x="252" y="14" width="18" height="60" rx="3" fill="#BFE1F2"/><circle cx="60" cy="102" r="16" fill="#2E3440"/><circle cx="220" cy="102" r="16" fill="#2E3440"/></g>`,
 cocktail:()=>bg('#1E1B2E')+[[60,60,30,'#F7C948'],[330,50,40,'#F36B6B'],[300,170,26,'#7ED6DF'],[90,180,22,'#B794F4']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".2"/>`).join('')+R(0,195,400,45,'#3A2C22')+`<path d="M140 60 h120 l-60 70z" fill="#fff" opacity=".85"/><path d="M152 70 h96 l-48 56z" fill="#E8577A"/><rect x="197" y="128" width="6" height="55" fill="#fff" opacity=".85"/><ellipse cx="200" cy="186" rx="34" ry="7" fill="#fff" opacity=".85"/><circle cx="240" cy="68" r="12" fill="#F7C948"/><path d="M175 50 L215 95" stroke="#6FA86B" stroke-width="3"/>`,
 westlaketemple:()=>bg('#D6EBF2')+cloud(70,40)+R(0,170,400,70,P.water)+`<rect x="0" y="160" width="400" height="14" fill="#B8A88A"/><g transform="translate(200 0)"><rect x="-80" y="100" width="160" height="62" fill="#F1E2C2"/><rect x="-24" y="118" width="48" height="44" rx="2" fill="${P.red}"/><rect x="-70" y="125" width="30" height="37" fill="${P.red}"/><rect x="40" y="125" width="30" height="37" fill="${P.red}"/>${roof(-35,100,70)}${roof(-80,108,40)}${roof(40,108,40)}<rect x="-30" y="60" width="60" height="26" fill="#F1E2C2"/>${roof(-30,62,60)}</g>`+tree(50,140,1)+tree(355,142,.9)+waves(205),
+stamp:()=>bg('#F3E6D0')+R(0,175,400,65,'#9C6B43')+`<g transform="translate(120 80)"><rect x="-22" y="-40" width="44" height="60" rx="10" fill="#B07A4A"/><ellipse cx="0" cy="-40" rx="22" ry="8" fill="#C68E5A"/><rect x="-40" y="20" width="80" height="26" rx="4" fill="#8A5A33"/><rect x="-40" y="46" width="80" height="8" fill="#2E3440"/></g><g transform="translate(270 140) rotate(-6)"><rect x="-70" y="-55" width="140" height="110" fill="#fff" stroke="#E2D6CF"/><circle cx="-25" cy="0" r="28" fill="none" stroke="${P.red}" stroke-width="4"/>${star(-25,0,14,P.red)}<rect x="15" y="-30" width="40" height="40" fill="none" stroke="${P.red}" stroke-width="4"/><path d="M22 -2 q13 -22 26 0" stroke="${P.red}" stroke-width="3" fill="none"/><circle cx="35" cy="-16" r="4" fill="${P.red}"/><rect x="15" y="22" width="40" height="5" fill="${P.red}" opacity=".7"/></g><path d="M40 225 L90 195 M48 230 L98 200" stroke="#5A3A2A" stroke-width="4" stroke-linecap="round"/>`,
 airport:()=>bg('#DCE7F0')+R(0,175,400,65,'#8D96A0')+`<path d="M20 175 V110 Q200 60 380 110 V175Z" fill="#fff"/><path d="M20 110 Q200 60 380 110" stroke="#5B7A99" stroke-width="6" fill="none"/>${[...Array(9)].map((_,i)=>`<rect x="${40+i*37}" y="118" width="26" height="45" fill="#9EC1E0"/>`).join('')}<g transform="translate(300 45) rotate(-15) scale(.5)"><ellipse rx="98" ry="15" fill="#fff"/><path d="M-20 0 L-48 -58 L-30 -58 L22 0Z" fill="#CFD7E0"/><path d="M-86 -4 L-102 -40 L-88 -40 L-66 -4Z" fill="${P.red}"/></g>`,
 night:()=>nightSky()+`<circle cx="320" cy="55" r="22" fill="#F7E08A"/><path d="M0 190 h30 v-40 h25 v20 h30 v-50 h35 v60 h30 v-30 h40 v30 h30 v-45 h25 v45 h40 v-25 h35 v25 h40 v-35 h30 v45 H0z" fill="#121A2E"/>${[...Array(30)].map((_,i)=>`<rect x="${(i*53)%380+8}" y="${150+(i*17)%35}" width="4" height="5" fill="#F7C948" opacity=".8"/>`).join('')}`+R(0,190,400,50,'#2A2238')+`<g fill="#F36B6B">${[60,140,260,340].map(x=>`<ellipse cx="${x}" cy="40" rx="10" ry="12"/>`).join('')}</g><path d="M40 30 Q200 60 360 30" stroke="#555" fill="none"/>`
 };
@@ -247,6 +248,10 @@ const DAYS=[
   info:[['玉山祠門票','50,000 VND'],['徒步區','週五到週日晚上，環湖周邊是行人徒步區（1/1 是週五）']]},
  {t:'下午',title:'河內郵政總局・寄明信片',sub:'Bưu điện Hà Nội',st:'plan',art:'postoffice',q:'Hanoi Post Office Dinh Tien Hoang',
   desc:['就在還劍湖東側，一棟有大時鐘的建築。可以在這裡買郵票，把明信片寄回台灣給自己當紀念。']},
+ {t:'下午',title:'Phúc Lợi Stamps 木頭印章店（訂製）',sub:'Phúc Lợi Stamps・6 Hàng Quạt',st:'plan',art:'stamp',q:'Phuc Loi Stamps 6 Hang Quat Hanoi',
+  desc:['古城扇街（Hàng Quạt）上的手工木頭印章老店，空間很小，店主在門口的人行道上現場雕刻，在地人和外國旅客都很喜歡來。','可以拿自己的圖片請師傅客製印章，大約隔天才能取件，所以今天下單，明天（1/2）退房後再回來拿。'],
+  info:[['地址','6 Hàng Quạt, Hàng Gai, Hoàn Kiếm'],['取件','約需一天，1/2 中午回來拿']],
+  tips:'把要做的圖片存在手機裡直接給師傅看。下單時確認尺寸、價格和取件時間，並拍下收據或訂單。'},
  {t:'16:30',title:'龍邊橋・Hỏa Xa Café',sub:'Cầu Long Biên・Hoa Xa Cafe',st:'plan',art:'bridge',q:'Long Bien Bridge',
   desc:['龍邊橋是橫跨紅河的鋼構鐵橋，法屬時期建造，1902 年完工。它經歷越戰轟炸後修復，到現在還有火車通行。','「Hỏa Xa」是越南語的「鐵路」。這間咖啡廳就在鐵道旁，可以看火車經過，也適合看夕陽。'],
   info:[['日落','約 17:26']],
@@ -265,7 +270,10 @@ const DAYS=[
  {t:'上午',title:'行政酒廊早餐・飯店泳池',sub:'Grand Mercure（早餐 06:00–10:30・16 樓泳池 06:00–21:00）',st:'ok',art:'pool',
   desc:['吃完早餐，可以去 16 樓的泳池或健身房，再回房整理行李。'],
   info:[['泳池','16 樓 06:00–21:00'],['健身房','16 樓 24 小時'],['天空酒吧','16 樓 15:30–23:30']]},
- {t:'中午',title:'退房 → 洲際西湖飯店',sub:'InterContinental Hanoi Westlake',st:'ok',art:'hotel',q:'InterContinental Hanoi Westlake',
+ {t:'中午',title:'退房 → Phúc Lợi Stamps 取印章',sub:'Phúc Lợi Stamps・6 Hàng Quạt',st:'plan',art:'stamp',q:'Phuc Loi Stamps 6 Hang Quat Hanoi',
+  desc:['在 Grand Mercure 退房後，帶著行李搭 Grab 到古城的印章店，拿昨天訂做的印章。','拿完印章再叫 Grab 前往西湖的洲際飯店。'],
+  tips:'古城街道窄，Grab 可以請司機在店門口稍等，拿完直接前往西湖。取件前可以先試蓋確認圖案。'},
+ {t:'午後',title:'前往洲際西湖飯店',sub:'InterContinental Hanoi Westlake',st:'ok',art:'hotel',q:'InterContinental Hanoi Westlake',
   desc:['搭 Grab 前往西湖。洲際飯店蓋在湖上，客房是一棟棟延伸到湖面上的建築，房間就能看到湖景。','這次訂的房型有 club access，可以使用行政酒廊。'],
   tips:'中午可以在行政酒廊隨便吃一點。'},
  {t:'14:00',title:'鎮國寺',sub:'Chùa Trấn Quốc',st:'plan',art:'pagoda',q:'Tran Quoc Pagoda',
@@ -276,9 +284,9 @@ const DAYS=[
  {t:'17:00',title:'Sunset Bar 看日落',sub:'InterContinental Hanoi Westlake・Sunset Bar',st:'plan',art:'sunset',q:'Sunset Bar InterContinental Hanoi Westlake',
   desc:['洲際飯店的 Sunset Bar 蓋在西湖湖面的小島上，是河內知名的看夕陽地點。','一月河內的日落大約在 17:20 左右，建議 17:00 前入座。'],
   tips:'傍晚湖邊風大，記得帶一件薄外套。'},
- {t:'18:00',sm:'~20:00',title:'Pizza 4P’s Âu Cơ',sub:'Pizza 4P’s Âu Cơ',st:'tbd',art:'pizza',q:'Pizza 4P\'s Au Co',
+ {t:'18:00',sm:'~20:00',title:'Pizza 4P’s Âu Cơ',sub:'Pizza 4P’s Âu Cơ',st:'ok',art:'pizza',q:'Pizza 4P\'s Au Co',
   desc:['日本人在越南創立的人氣披薩店，自製新鮮起司，招牌是整顆布拉塔起司（burrata）放在披薩上的口味。'],
-  tips:'⚠️ 尚未訂位！假期的晚餐時段很熱門，建議先在官網預約。'},
+  info:[['訂位','已預訂 18:00–20:00']]},
  {t:'21:00',title:'西湖越式洗頭 Moon Spa',sub:'Moon Spa Hà Nội 2',cost:vnd(799000)+'／75 分鐘',st:'ok',art:'spa',q:'Moon Spa Ha Noi Xuan Dieu',
   desc:['越式洗頭（gội đầu dưỡng sinh）是躺著洗頭，搭配頭部、肩頸按摩，很多套餐還包含洗臉和熱敷，是越南特有的放鬆體驗。'],
   info:[['預約','已透過 WhatsApp 預約'],['時間','75 分鐘']]}
@@ -325,14 +333,13 @@ const DAYS=[
 
 const PREP={
  checks:[
-  ['visa','申請越南電子簽證 e-Visa','出發前約兩週（12/17 左右）在官方網站 evisa.gov.vn 申請。單次入境 US$25，審核約 3 個工作天。'],
+  
   ['arrival','填寫入境資料 Pre-Arrival Information','出發前三天（約 12/28），在越南出入境管理局 Cục Quản lý xuất nhập cảnh 的網站填寫。'],
   ['print','列印電子簽證、存一份 PDF 到手機',''],
-  ['sim','網卡（已購買 4 張）','到河內後再開通，或依說明提前設定。'],
-  ['cash','準備越南盾／美金現金','小吃、按摩小費常用現金。'],
-  ['4ps','Pizza 4P’s 訂位（1/2 18:00）','目前尚未預定。'],
-  ['nye','確認跨年倒數地點',''],
-  ['app','下載 Grab、Google 翻譯（越南文離線包）','']
+   ['cash','準備越南盾／美金現金','小吃、按摩小費常用現金。'],
+   ['nye','確認跨年倒數地點',''],
+   ['stamp','準備要做印章的圖片','1/1 到 Phúc Lợi Stamps 訂做，存在手機裡直接給師傅看。'],
+  
  ],
  costs:[
   ['華航機票（Ted）','NT$8,386'],['華航機票（Zack）','NT$8,610'],['網卡 4 張','NT$1,330'],['台灣機場接送（旅人全鋒）','NT$900'],
