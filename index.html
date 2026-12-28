@@ -74,6 +74,8 @@
   table.cost td{padding:7px 0;border-bottom:1px dashed var(--line);vertical-align:top}
   table.cost td:last-child{text-align:right;white-space:nowrap;padding-left:10px;font-weight:600}
   table.cost tr:last-child td{border-bottom:0}
+  small.d{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  .check a.lnk{display:inline-block;margin-top:4px;font-size:13px;color:var(--red);word-break:break-all}
   .note{font-size:12px;color:var(--muted);margin:6px 16px 0}
   footer{padding:24px 16px 40px;text-align:center;color:var(--muted);font-size:12px}
   /* sheet */
@@ -186,7 +188,7 @@ const vnd=n=>`${n.toLocaleString('en-US')} VND（約 NT$${Math.round(n/VND_PER_T
 
 const DAYS=[
 {id:'prep',tab:'行前準備',small:'簽證・訂單',title:'行前準備',desc:'簽證、入境資料、機票住宿與已付費用一次看',art:'visa',prep:true},
-{id:'d1',tab:'Day 1',small:'12/31 四',title:'抵達河內・文廟・跨年夜',desc:'早班機抵達，下午逛文廟與皇城一帶，晚上米其林一星晚餐',art:'temple',
+{id:'d1',tab:'Day 1',small:'12/31 四',title:'抵達河內・文廟・跨年夜',desc:'早班機抵達，下午逛文廟與皇城一帶，晚上米其林一星晚餐，再到飯店頂樓跨年',art:'temple',
  stay:'🏨 Grand Mercure Hanoi（12/31–1/2，兩晚）',
  items:[
  {t:'04:30',title:'台灣機場接送',sub:'旅人全鋒（丹丹家接送後到我們家）',cost:'NT$900（已加點）',st:'ok',art:'car',
@@ -218,13 +220,15 @@ const DAYS=[
  {t:'18:30',title:'Tầm Vị（米其林一星）',sub:'Nhà hàng Tầm Vị',st:'ok',art:'dinner',q:'Tam Vi restaurant Hanoi',
   desc:['河內米其林一星餐廳，賣的是北越傳統家常菜，用懷舊的木造裝潢重現老河內人家的氣氛。','米其林特別推薦螺肉火腿（chả ốc）和蟹肉木耳菜湯。'],
   info:[['訂位','已預訂 18:30']]},
- {t:'21:30',title:'Dani SPA 按摩',sub:'Dani Spa',st:'ok',art:'spa',q:'Dani Spa Hanoi',
-  desc:['飛了一天之後按摩放鬆，接著準備跨年。']},
- {t:'24:00',title:'跨年倒數（地點待確認）',sub:'不想去古城人太多，考慮統一公園 Công viên Thống Nhất',st:'tbd',art:'fireworks',q:'Cong vien Thong Nhat Hanoi',
-  desc:['還劍湖、東京義塾廣場一帶是河內最熱門的跨年地點，人潮很擁擠。','原本寫的「統一宮」應該是指河內的統一公園（Công viên Thống Nhất）。統一宮其實在胡志明市。'],
-  tips:'跨年夜當天的煙火和活動地點，以河內市政府當週公告為準。散場時 Grab 很難叫，建議約好集合點，或走路回飯店。'}
+ {t:'21:05',title:'Dani SPA 按摩',sub:'Dani Spa',st:'ok',art:'spa',q:'Dani Spa Hanoi',
+  desc:['飛了一天之後按摩放鬆，接著回飯店跨年。'],
+  tips:'跨年派對 22:00 開始，按摩結束後直接回飯店 16 樓。'},
+ {t:'22:00',sm:'~00:00',title:'Vivu Sky Bar 跨年倒數派對',sub:'Grand Mercure Hanoi 16 樓',cost:'4 位共 '+vnd(2695064),st:'ok',art:'fireworks',q:'Vivu Sky Bar Grand Mercure Hanoi',
+  desc:['就在住的飯店 16 樓頂樓酒吧，有 DJ 表演和跨年倒數，結束後直接下樓回房，不用叫車。','飯店表示從這裡可以看到還劍湖的煙火。'],
+  info:[['費用','4 位共 2,695,064 VND，可掛房帳'],['包含','小吃、啤酒、軟性飲料暢飲'],['座位','只有站位，沒有椅子']],
+  tips:'頂樓晚上風大，當晚可能變冷或下雨，記得帶防風外套，穿好站的鞋子。'},
  ]},
-{id:'d2',tab:'Day 2',small:'1/1 五',title:'古城區散步日',desc:'監獄博物館、大教堂、蛋咖啡、還劍湖，傍晚到龍邊橋看夕陽',art:'lake',
+{id:'d2',tab:'Day 2',small:'1/1 五',title:'古城區散步日',desc:'監獄博物館、大教堂、蛋咖啡、還劍湖，傍晚到龍邊橋看夕陽、買蜜餞',art:'lake',
  stay:'🏨 Grand Mercure Hanoi',
  items:[
  {t:'09:00',sm:'~10:00',title:'行政酒廊早餐',sub:'Grand Mercure（06:00–10:30，2 樓餐廳也可以）',st:'ok',art:'hotel',
@@ -256,13 +260,14 @@ const DAYS=[
   desc:['龍邊橋是橫跨紅河的鋼構鐵橋，法屬時期建造，1902 年完工。它經歷越戰轟炸後修復，到現在還有火車通行。','「Hỏa Xa」是越南語的「鐵路」。這間咖啡廳就在鐵道旁，可以看火車經過，也適合看夕陽。'],
   info:[['日落','約 17:26']],
   tips:'走上橋時要走在人行道上，避開機車道。火車經過時注意安全。'},
+ {t:'17:30',title:'越南蜜餞',sub:'Ô mai（糖街 Hàng Đường 一帶）',st:'plan',art:'candy',q:'Hang Duong street o mai',
+  desc:['「Ô mai」是河內特產的蜜餞，用梅子、杏、薑、金桔等做成，有甜、酸、鹹、辣各種口味。古城的糖街（Hàng Đường）有很多老字號店家，可以試吃再買，很適合當伴手禮。'],
+  info:[['營業','約到 22:00']],
+  tips:'晚餐 18:00 開始，大約有 20 分鐘可以逛，看完日落就過來。'},
  {t:'18:00',sm:'~20:00',title:'MAMMON restaurant',sub:'MAMMON',cost:'NT$2,376（Klook 已預訂）',st:'ok',art:'restaurant',q:'MAMMON restaurant Hanoi',
   desc:['已透過 Klook 預訂晚餐。到店時出示 Klook 憑證就可以了。']},
  {t:'21:00',sm:'~22:00',title:'Hanoi Centre Shopping Mall',sub:'Hanoi Centre Shopping Mall',st:'plan',art:'mall',q:'Hanoi Centre Shopping Mall',
-  desc:['晚餐後去飯店附近的購物中心逛逛，補買一些生活用品或伴手禮。']},
- {t:'晚上',title:'越南蜜餞',sub:'Ô mai（糖街 Hàng Đường 一帶）',st:'plan',art:'candy',q:'Hang Duong street o mai',
-  desc:['「Ô mai」是河內特產的蜜餞，用梅子、杏、薑、金桔等做成，有甜、酸、鹹、辣各種口味。古城的糖街（Hàng Đường）有很多老字號店家，可以試吃再買，很適合當伴手禮。'],
-  info:[['營業','約到 22:00']]}
+  desc:['晚餐後去飯店附近的購物中心逛逛，補買一些生活用品或伴手禮。']}
  ]},
 {id:'d3',tab:'Day 3',small:'1/2 六',title:'換飯店・西湖慢活',desc:'早上享受飯店設施，下午移動到西湖，看日落、吃 4P’s、做越式洗頭',art:'sunset',
  stay:'🏨 InterContinental Hanoi Westlake（1/2–1/4，兩晚）',
@@ -284,9 +289,9 @@ const DAYS=[
  {t:'17:00',title:'Sunset Bar 看日落',sub:'InterContinental Hanoi Westlake・Sunset Bar',st:'plan',art:'sunset',q:'Sunset Bar InterContinental Hanoi Westlake',
   desc:['洲際飯店的 Sunset Bar 蓋在西湖湖面的小島上，是河內知名的看夕陽地點。','一月河內的日落大約在 17:20 左右，建議 17:00 前入座。'],
   tips:'傍晚湖邊風大，記得帶一件薄外套。'},
- {t:'18:00',sm:'~20:00',title:'Pizza 4P’s Âu Cơ',sub:'Pizza 4P’s Âu Cơ',st:'ok',art:'pizza',q:'Pizza 4P\'s Au Co',
+ {t:'18:15',title:'Pizza 4P’s Âu Cơ',sub:'Pizza 4P’s Âu Cơ',st:'ok',art:'pizza',q:'Pizza 4P\'s Au Co',
   desc:['日本人在越南創立的人氣披薩店，自製新鮮起司，招牌是整顆布拉塔起司（burrata）放在披薩上的口味。'],
-  info:[['訂位','已預訂 18:00–20:00']]},
+  info:[['訂位','已預訂 18:15']]},
  {t:'21:00',title:'西湖越式洗頭 Moon Spa',sub:'Moon Spa Hà Nội 2',cost:vnd(799000)+'／75 分鐘',st:'ok',art:'spa',q:'Moon Spa Ha Noi Xuan Dieu',
   desc:['越式洗頭（gội đầu dưỡng sinh）是躺著洗頭，搭配頭部、肩頸按摩，很多套餐還包含洗臉和熱敷，是越南特有的放鬆體驗。'],
   info:[['預約','已透過 WhatsApp 預約'],['時間','75 分鐘']]}
@@ -334,10 +339,9 @@ const DAYS=[
 const PREP={
  checks:[
   
-  ['arrival','填寫入境資料 Pre-Arrival Information','出發前三天（約 12/28），在越南出入境管理局 Cục Quản lý xuất nhập cảnh 的網站填寫。'],
+  ['arrival','填寫入境資料 Pre-Arrival Information','抵達前 72 小時內填寫，也就是台灣時間 12/28 11:35 之後。免費，每人各填一份。⚠️ 填完會產生 QR code，請截圖存到手機，入境時出示。','https://prearrival.immigration.gov.vn/'],
   ['print','列印電子簽證、存一份 PDF 到手機',''],
-   ['cash','準備越南盾／美金現金','小吃、按摩小費常用現金。'],
-   ['nye','確認跨年倒數地點',''],
+   ['cash','準備越南盾／美金現金（沒有美金就帶台幣）','預估每人約 365 萬 VND（約 NT$4,450），不含 Grab 車資，明細見下方「現金預估」。台幣換越南盾的匯率通常比美金差，先比較再換。'],
    ['stamp','準備要做印章的圖片','1/1 到 Phúc Lợi Stamps 訂做，存在手機裡直接給師傅看。'],
   
  ],
@@ -345,13 +349,27 @@ const PREP={
   ['華航機票（Ted）','NT$8,386'],['華航機票（Zack）','NT$8,610'],['網卡 4 張','NT$1,330'],['台灣機場接送（旅人全鋒）','NT$900'],
   ['河內機場 → 飯店 Klook 7 人車','NT$465'],['Grand Mercure 兩晚（含早餐、行政酒廊，無法取消）','NT$20,331'],
   ['洲際西湖 兩晚（周末券，含 club access）','NT$36,772'],['MAMMON 晚餐（Klook）','NT$2,376'],['下龍灣一日遊（Klook）','每人 NT$1,504'],
-  ['Moon Spa 越式洗頭','799,000 VND']
+  ['Moon Spa 越式洗頭','799,000 VND'],['Vivu Sky Bar 跨年派對（4 位，可掛房帳）','2,695,064 VND']
+ ],
+ cash:[
+  ['景點門票','文廟 7 萬、皇城 10 萬、火爐監獄 5 萬、玉山祠 5 萬、美術館約 4 萬',310000],
+  ['小吃・咖啡・宵夜','河粉、法國麵包、蛋咖啡、Cộng、西湖蝦餅等',800000],
+  ['按摩・洗頭・小費','Moon Spa 79.9 萬＋Dani Spa 暫抓 50 萬＋小費 20 萬',1500000],
+  ['印章・蜜餞・明信片','看購買數量增減',500000],
+  ['下龍灣小費・雜支','不含快艇加購（每人 40 萬）',100000],
+  ['預備金','',440000]
+ ],
+ weather:[
+  ['12/31 四','17–23°C','多雲，白天舒適，入夜起冷空氣南下、可能有雨','白天長袖＋薄外套；晚上頂樓要站著吹風，加防風保暖外套'],
+  ['1/1 五','16–20°C','轉冷，可能有陣雨','長袖＋毛衣或刷毛＋外套，帶傘，穿好走防滑的鞋'],
+  ['1/2 六','13–18°C','多雲偏冷','毛衣＋厚外套，傍晚西湖風大，加圍巾'],
+  ['1/3 日・下龍灣','14–16°C','多雲，海上風大，可能是最冷的一天','發熱衣＋毛衣＋防風羽絨，帶圍巾、毛帽；划船備一雙替換襪子'],
+  ['1/4 一','14–17°C','多雲','毛衣＋外套']
  ],
  notes:[
   ['Grand Mercure','原價每間每晚 $7,200，用 12,000 點折抵後為 $5,082，省了 $8,759。早餐在 2 樓 06:00–10:30；16 樓有 24 小時健身房、06:00–21:00 泳池和 15:30–23:30 天空酒吧。'],
   ['洲際西湖','用了周末券，無法升級。現場價格約 US$775（約 NT$24,486），省了約 NT$12,200。'],
   ['匯率','1 台幣約可換 820 越南盾（僅供參考）。10 萬 VND 約 NT$120。'],
-  ['天氣','一月河內約 14–20°C，濕冷，可能有毛毛雨。帶薄外套和保暖的衣服。'],
   ['插座','越南電壓 220V，插座大多可直接插台灣的雙平腳插頭。手機、筆電充電器通常支援 100–240V，可以照常使用。']
  ]
 };
@@ -385,8 +403,13 @@ function load(){try{return JSON.parse(localStorage.getItem('hanoi-checks')||'{}'
 function save(o){try{localStorage.setItem('hanoi-checks',JSON.stringify(o))}catch(e){}}
 function renderPrep(){
   const done=load();
-  let h=`<div class="sec">待辦清單</div><div class="card">`+PREP.checks.map(([k,t,s])=>`<div class="check"><input type="checkbox" id="c-${k}" data-k="${k}" ${done[k]?'checked':''}><label for="c-${k}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</label></div>`).join('')+`</div><p class="note">勾選狀態只存在你自己的手機瀏覽器，旅伴看不到。</p>`;
+  let h=`<div class="sec">待辦清單</div><div class="card">`+PREP.checks.map(([k,t,s,u])=>`<div class="check"><input type="checkbox" id="c-${k}" data-k="${k}" ${done[k]?'checked':''}><label for="c-${k}">${esc(t)}${s?`<small>${esc(s)}</small>`:''}${u?`<a class="lnk" href="${esc(u)}" target="_blank" rel="noopener">🔗 ${esc(u.replace(/^https:\/\/|\/$/g,''))}</a>`:''}</label></div>`).join('')+`</div><p class="note">勾選狀態只存在你自己的手機瀏覽器，旅伴看不到。</p>`;
   h+=`<div class="sec">已訂項目與費用</div><div class="card"><table class="cost">`+PREP.costs.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')+`</table></div>`;
+  const sum=PREP.cash.reduce((a,c)=>a+c[2],0), n=x=>x.toLocaleString('en-US'), tw=x=>'約 NT$'+n(Math.round(x/VND_PER_TWD/10)*10);
+  h+=`<div class="sec">現金預估（每人）</div><div class="card"><table class="cost">`+PREP.cash.map(([a,b,c])=>`<tr><td>${esc(a)}${b?`<small class="d">${esc(b)}</small>`:''}</td><td>${n(c)} VND</td></tr>`).join('')
+    +`<tr><td><b>每人合計</b></td><td>${n(sum)} VND<small class="d">${tw(sum)}</small></td></tr><tr><td><b>4 人合計</b></td><td>${n(sum*4)} VND<small class="d">${tw(sum*4)}</small></td></tr></table></div>
+    <p class="note">金額為估算，不含 Grab 車資。也未含可望刷卡或掛房帳的項目：Tầm Vị、Pizza 4P’s、Sunset Bar、The Haflington、Vivu Sky Bar。如果兩家按摩都能刷卡，每人帶約 235 萬 VND 就夠。</p>`;
+  h+=`<div class="sec">天氣與穿著（12/28 更新）</div><div class="card"><table class="cost">`+PREP.weather.map(([a,b,c,e])=>`<tr><td><b>${esc(a)}</b><small class="d">${esc(c)}</small><small class="d">👕 ${esc(e)}</small></td><td>${esc(b)}</td></tr>`).join('')+`</table></div><p class="note">越南媒體預報 12/31 晚到 1/1 有一波強冷空氣，實際可能比表上更冷。出發前一晚請再查一次。</p>`;
   h+=`<div class="sec">住宿與實用資訊</div><div class="card"><table class="cost">`+PREP.notes.map(([a,b])=>`<tr><td><b>${esc(a)}</b><br><span style="font-weight:400;color:#555">${esc(b)}</span></td><td></td></tr>`).join('')+`</table></div>`;
   return h;
 }
