@@ -57,7 +57,7 @@
   .item .thumb{flex:0 0 74px;height:62px;border-radius:10px;overflow:hidden;background:#eee}
   .item .thumb svg{width:100%;height:100%;display:block}
   .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
-  .chip{font-size:11.5px;border-radius:999px;padding:1px 8px;background:var(--bg);color:var(--ink);white-space:nowrap}
+  .chip{font-size:11.5px;border-radius:11px;padding:1px 8px;background:var(--bg);color:var(--ink);max-width:100%}
   .chip.cost{background:#FFF6E0;color:#8A5A00}
   .chip.ok{background:var(--ok-bg);color:var(--ok)}
   .chip.tbd{background:var(--warn-bg);color:var(--warn)}
@@ -95,7 +95,7 @@
   .sheet dl{margin:12px 0;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:13.5px}
   .sheet dl div{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line)}
   .sheet dl div:last-child{border-bottom:0}
-  .sheet dt{flex:0 0 64px;color:var(--muted)}
+  .sheet dt{flex:0 0 84px;color:var(--muted)}
   .sheet dd{margin:0;flex:1}
   .sheet .tip{background:#FFF6E0;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
   .sheet .tip b{color:#8A5A00}
@@ -177,6 +177,7 @@ bus:()=>bg('#F4E1C1')+R(0,180,400,60,'#5E6470')+`<g fill="#fff" opacity=".8">${[
 cocktail:()=>bg('#1E1B2E')+[[60,60,30,'#F7C948'],[330,50,40,'#F36B6B'],[300,170,26,'#7ED6DF'],[90,180,22,'#B794F4']].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".2"/>`).join('')+R(0,195,400,45,'#3A2C22')+`<path d="M140 60 h120 l-60 70z" fill="#fff" opacity=".85"/><path d="M152 70 h96 l-48 56z" fill="#E8577A"/><rect x="197" y="128" width="6" height="55" fill="#fff" opacity=".85"/><ellipse cx="200" cy="186" rx="34" ry="7" fill="#fff" opacity=".85"/><circle cx="240" cy="68" r="12" fill="#F7C948"/><path d="M175 50 L215 95" stroke="#6FA86B" stroke-width="3"/>`,
 westlaketemple:()=>bg('#D6EBF2')+cloud(70,40)+R(0,170,400,70,P.water)+`<rect x="0" y="160" width="400" height="14" fill="#B8A88A"/><g transform="translate(200 0)"><rect x="-80" y="100" width="160" height="62" fill="#F1E2C2"/><rect x="-24" y="118" width="48" height="44" rx="2" fill="${P.red}"/><rect x="-70" y="125" width="30" height="37" fill="${P.red}"/><rect x="40" y="125" width="30" height="37" fill="${P.red}"/>${roof(-35,100,70)}${roof(-80,108,40)}${roof(40,108,40)}<rect x="-30" y="60" width="60" height="26" fill="#F1E2C2"/>${roof(-30,62,60)}</g>`+tree(50,140,1)+tree(355,142,.9)+waves(205),
 stamp:()=>bg('#F3E6D0')+R(0,175,400,65,'#9C6B43')+`<g transform="translate(120 80)"><rect x="-22" y="-40" width="44" height="60" rx="10" fill="#B07A4A"/><ellipse cx="0" cy="-40" rx="22" ry="8" fill="#C68E5A"/><rect x="-40" y="20" width="80" height="26" rx="4" fill="#8A5A33"/><rect x="-40" y="46" width="80" height="8" fill="#2E3440"/></g><g transform="translate(270 140) rotate(-6)"><rect x="-70" y="-55" width="140" height="110" fill="#fff" stroke="#E2D6CF"/><circle cx="-25" cy="0" r="28" fill="none" stroke="${P.red}" stroke-width="4"/>${star(-25,0,14,P.red)}<rect x="15" y="-30" width="40" height="40" fill="none" stroke="${P.red}" stroke-width="4"/><path d="M22 -2 q13 -22 26 0" stroke="${P.red}" stroke-width="3" fill="none"/><circle cx="35" cy="-16" r="4" fill="${P.red}"/><rect x="15" y="22" width="40" height="5" fill="${P.red}" opacity=".7"/></g><path d="M40 225 L90 195 M48 230 L98 200" stroke="#5A3A2A" stroke-width="4" stroke-linecap="round"/>`,
+burger:()=>bg('#F7D9A8')+R(0,190,400,50,'#8A5A3C')+`<ellipse cx="190" cy="196" rx="135" ry="14" fill="#fff"/><path d="M105 108 Q110 48 180 48 Q250 48 255 108Z" fill="#D98E3F"/>${[[145,78],[175,64],[205,76],[228,92],[165,92]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3" fill="#FBEBC8"/>`).join('')}<path d="M98 110 q13 14 27 0 q13 14 27 0 q13 14 27 0 q13 14 27 0 q13 14 27 0 q13 14 27 0 v10 h-162z" fill="#6FA84F"/><rect x="104" y="120" width="152" height="10" rx="4" fill="${P.red}"/><path d="M100 130 h160 l-22 16 l-20 -10 l-26 14 l-24 -12z" fill="#F7C948"/><rect x="102" y="142" width="156" height="22" rx="10" fill="#6B3A22"/><path d="M106 166 h148 v8 q0 16 -18 16 h-112 q-18 0 -18 -16z" fill="#D98E3F"/><g fill="#F4C542">${[0,1,2,3,4].map(i=>`<rect x="${284+i*10}" y="${112+(i%2)*10}" width="8" height="50" rx="2"/>`).join('')}</g><path d="M278 142 h58 l-7 50 h-44z" fill="${P.red}"/>`,
 airport:()=>bg('#DCE7F0')+R(0,175,400,65,'#8D96A0')+`<path d="M20 175 V110 Q200 60 380 110 V175Z" fill="#fff"/><path d="M20 110 Q200 60 380 110" stroke="#5B7A99" stroke-width="6" fill="none"/>${[...Array(9)].map((_,i)=>`<rect x="${40+i*37}" y="118" width="26" height="45" fill="#9EC1E0"/>`).join('')}<g transform="translate(300 45) rotate(-15) scale(.5)"><ellipse rx="98" ry="15" fill="#fff"/><path d="M-20 0 L-48 -58 L-30 -58 L22 0Z" fill="#CFD7E0"/><path d="M-86 -4 L-102 -40 L-88 -40 L-66 -4Z" fill="${P.red}"/></g>`,
 night:()=>nightSky()+`<circle cx="320" cy="55" r="22" fill="#F7E08A"/><path d="M0 190 h30 v-40 h25 v20 h30 v-50 h35 v60 h30 v-30 h40 v30 h30 v-45 h25 v45 h40 v-25 h35 v25 h40 v-35 h30 v45 H0z" fill="#121A2E"/>${[...Array(30)].map((_,i)=>`<rect x="${(i*53)%380+8}" y="${150+(i*17)%35}" width="4" height="5" fill="#F7C948" opacity=".8"/>`).join('')}`+R(0,190,400,50,'#2A2238')+`<g fill="#F36B6B">${[60,140,260,340].map(x=>`<ellipse cx="${x}" cy="40" rx="10" ry="12"/>`).join('')}</g><path d="M40 30 Q200 60 360 30" stroke="#555" fill="none"/>`
 };
@@ -185,6 +186,9 @@ function art(k){return `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid
 /* ============ 行程資料 ============ */
 const VND_PER_TWD=820; // 約略匯率，僅供估算
 const vnd=n=>`${n.toLocaleString('en-US')} VND（約 NT$${Math.round(n/VND_PER_TWD).toLocaleString()}）`;
+
+// 洲際西湖行政酒廊供應時段（1/2、1/3 共用）
+const IC_CLUB=[['06:00–10:30','美式自助早餐，另有單點'],['10:30–14:00','沒有餐點，只有茶、咖啡、果汁和汽水'],['14:00–16:00','下午茶，有住客提到三明治、蛋糕和司康'],['18:00–20:00','小點和雞尾酒']];
 
 const DAYS=[
 {id:'prep',tab:'行前準備',small:'簽證・訂單',title:'行前準備',desc:'簽證、入境資料、機票住宿與已付費用一次看',art:'visa',prep:true},
@@ -269,18 +273,25 @@ const DAYS=[
  {t:'21:00',sm:'~22:00',title:'Hanoi Centre Shopping Mall',sub:'Hanoi Centre Shopping Mall',st:'plan',art:'mall',q:'Hanoi Centre Shopping Mall',
   desc:['晚餐後去飯店附近的購物中心逛逛，補買一些生活用品或伴手禮。']}
  ]},
-{id:'d3',tab:'Day 3',small:'1/2 六',title:'換飯店・西湖慢活',desc:'早上享受飯店設施，下午移動到西湖，看日落、吃 4P’s、做越式洗頭',art:'sunset',
+{id:'d3',tab:'Day 3',small:'1/2 六',title:'換飯店・西湖慢活',desc:'早上享受飯店設施，11:00 退房取印章，中午到西湖，看日落、吃 4P’s、做越式洗頭',art:'sunset',
  stay:'🏨 InterContinental Hanoi Westlake（1/2–1/4，兩晚）',
  items:[
- {t:'上午',title:'行政酒廊早餐・飯店泳池',sub:'Grand Mercure（早餐 06:00–10:30・16 樓泳池 06:00–21:00）',st:'ok',art:'pool',
-  desc:['吃完早餐，可以去 16 樓的泳池或健身房，再回房整理行李。'],
-  info:[['泳池','16 樓 06:00–21:00'],['健身房','16 樓 24 小時'],['天空酒吧','16 樓 15:30–23:30']]},
- {t:'中午',title:'退房 → Phúc Lợi Stamps 取印章',sub:'Phúc Lợi Stamps・6 Hàng Quạt',st:'plan',art:'stamp',q:'Phuc Loi Stamps 6 Hang Quat Hanoi',
+ {t:'09:30',sm:'~10:15',title:'行政酒廊早餐',sub:'Grand Mercure（早餐供應 06:00–10:30）',st:'ok',art:'hotel',
+  desc:['在美爵飯店的最後一頓早餐，行政酒廊和 2 樓餐廳都可以吃。']},
+ {t:'10:15',sm:'~11:00',title:'飯店設施或休息',sub:'Grand Mercure 16 樓泳池・健身房',st:'plan',art:'pool',
+  desc:['可以去 16 樓的泳池或健身房，或回房休息、整理行李，準備 11:00 退房。'],
+  info:[['泳池','16 樓 06:00–21:00'],['健身房','16 樓 24 小時']]},
+ {t:'11:00',title:'退房 → Phúc Lợi Stamps 取印章',sub:'Phúc Lợi Stamps・6 Hàng Quạt',st:'plan',art:'stamp',q:'Phuc Loi Stamps 6 Hang Quat Hanoi',
   desc:['在 Grand Mercure 退房後，帶著行李搭 Grab 到古城的印章店，拿昨天訂做的印章。','拿完印章再叫 Grab 前往西湖的洲際飯店。'],
   tips:'古城街道窄，Grab 可以請司機在店門口稍等，拿完直接前往西湖。取件前可以先試蓋確認圖案。'},
- {t:'午後',title:'前往洲際西湖飯店',sub:'InterContinental Hanoi Westlake',st:'ok',art:'hotel',q:'InterContinental Hanoi Westlake',
-  desc:['搭 Grab 前往西湖。洲際飯店蓋在湖上，客房是一棟棟延伸到湖面上的建築，房間就能看到湖景。','這次訂的房型有 club access，可以使用行政酒廊。'],
-  tips:'中午可以在行政酒廊隨便吃一點。'},
+ {t:'12:00',title:'抵達洲際西湖飯店 check in',sub:'InterContinental Hanoi Westlake',st:'ok',art:'hotel',q:'InterContinental Hanoi Westlake',
+  desc:['洲際飯店蓋在湖上，客房是一棟棟延伸到湖面上的建築，房間就能看到湖景。','這次訂的房型有 club access，可以使用行政酒廊（每天 06:00–22:00）。各時段供應內容如下：'],
+  info:IC_CLUB,
+  tips:'中午酒廊沒有餐點，所以午餐安排在外面吃。12:00 房間可能還沒準備好，可以先辦手續、寄放行李再去吃飯。'},
+ {t:'12:30',sm:'~14:00',title:'午餐：Chops Tay Ho 漢堡',sub:'Chops Tay Ho・4 Quảng An',cost:'每人約 '+vnd(300000),st:'plan',art:'burger',q:'Chops Tay Ho 4 Quang An Hanoi',
+  desc:['西湖區的手工漢堡店，離洲際飯店走路約 10 分鐘。有牛肉、雞肉和素食漢堡，也有薯條、洋蔥圈和雞翅可以分著吃。'],
+  info:[['地址','4 Quảng An, Tây Hồ'],['營業','週六 08:00–23:00'],['價位','一般尺寸漢堡約 19–32 萬 VND，小尺寸較便宜'],['付款','可刷卡或付現']],
+  tips:'晚餐 18:15 吃披薩，午餐可以點小尺寸漢堡，別吃太飽。元旦連假建議先確認有沒有營業。'},
  {t:'14:00',title:'鎮國寺',sub:'Chùa Trấn Quốc',st:'plan',art:'pagoda',q:'Tran Quoc Pagoda',
   desc:['河內最古老的佛寺，最早可以追溯到 6 世紀，位在西湖東南側的小島上，由一條堤道連接。','寺內最醒目的是 1998 年建造的 11 層紅色寶塔。'],
   info:[['開放','各網站資料不一，建議 16:00 前到'],['服裝','需遮肩、過膝']]},
@@ -299,13 +310,16 @@ const DAYS=[
 {id:'d4',tab:'Day 4',small:'1/3 日',title:'下龍灣一日遊',desc:'Klook 一日遊：驚訝洞、划獨木舟、英雄島登頂',art:'halong',
  stay:'🏨 InterContinental Hanoi Westlake',
  items:[
- {t:'06:00',title:'行政酒廊早餐',sub:'InterContinental Westlake',st:'ok',art:'hotel',desc:['今天要早起。吃完早餐就出發。']},
+ {t:'06:00',title:'行政酒廊早餐',sub:'InterContinental Westlake（早餐供應 06:00–10:30）',st:'ok',art:'hotel',
+  desc:['今天要早起。酒廊 06:00 開門就去吃早餐，吃完出發。','行政酒廊各時段供應內容如下：'],
+  info:IC_CLUB,
+  tips:'今天去下龍灣，晚上約 21:00 才回到古城，下午茶和晚間小點都趕不上，只用得到早餐。'},
  {t:'06:50',title:'Grab → 河內大劇院',sub:'Nhà hát Lớn Hà Nội',st:'plan',art:'opera',q:'Hanoi Opera House',
   desc:['河內大劇院 1911 年完工，外型仿照巴黎加尼葉歌劇院，是法屬時期最華麗的建築之一。今天的 Klook 接駁就在這裡集合。'],
   tips:'早上從西湖過來大約 20 分鐘。'},
  {t:'07:30',title:'河內大劇院等 Klook 接駁',sub:'Klook 下龍灣一日遊',cost:'每人 NT$1,504',st:'ok',art:'bus',q:'Hanoi Opera House',
   desc:['搭巴士從河內到下龍灣，單程大約 2.5–3.5 小時，中途通常會停一個休息站。'],
-  tips:'帶暈車藥、行動電源、外套和防曬用品。'},
+  tips:'帶暈車藥、行動電源、防風保暖外套、圍巾和毛帽。海上只有 14–16°C，風又大。'},
  {t:'11:00',title:'抵達團洲港・登船',sub:'Cảng Tuần Châu',st:'ok',art:'halong',q:'Tuan Chau Harbor',
   desc:['下龍灣在 1994 年列入世界自然遺產。海面上有將近兩千座石灰岩島嶼，景色就像一幅潑墨山水畫。']},
  {t:'11:30',title:'船上午餐',sub:'Lunch on cruise',st:'ok',art:'tea',desc:['在船上吃午餐，一邊欣賞沿途的島嶼景色。']},
@@ -341,7 +355,7 @@ const PREP={
   
   ['arrival','填寫入境資料 Pre-Arrival Information','抵達前 72 小時內填寫，也就是台灣時間 12/28 11:35 之後。免費，每人各填一份。⚠️ 填完會產生 QR code，請截圖存到手機，入境時出示。','https://prearrival.immigration.gov.vn/'],
   ['print','列印電子簽證、存一份 PDF 到手機',''],
-   ['cash','準備越南盾／美金現金（沒有美金就帶台幣）','預估每人約 365 萬 VND（約 NT$4,450），不含 Grab 車資，明細見下方「現金預估」。台幣換越南盾的匯率通常比美金差，先比較再換。'],
+   ['cash','準備越南盾／美金現金（沒有美金就帶台幣）','預估每人約 395 萬 VND（約 NT$4,820），不含 Grab 車資，明細見下方「現金預估」。台幣換越南盾的匯率通常比美金差，先比較再換。'],
    ['stamp','準備要做印章的圖片','1/1 到 Phúc Lợi Stamps 訂做，存在手機裡直接給師傅看。'],
   
  ],
@@ -354,17 +368,18 @@ const PREP={
  cash:[
   ['景點門票','文廟 7 萬、皇城 10 萬、火爐監獄 5 萬、玉山祠 5 萬、美術館約 4 萬',310000],
   ['小吃・咖啡・宵夜','河粉、法國麵包、蛋咖啡、Cộng、西湖蝦餅等',800000],
+  ['1/2 午餐 Chops Tay Ho','漢堡＋分食小點＋飲料，4 人約 120 萬（可刷卡）',300000],
   ['按摩・洗頭・小費','Moon Spa 79.9 萬＋Dani Spa 暫抓 50 萬＋小費 20 萬',1500000],
   ['印章・蜜餞・明信片','看購買數量增減',500000],
   ['下龍灣小費・雜支','不含快艇加購（每人 40 萬）',100000],
   ['預備金','',440000]
  ],
  weather:[
-  ['12/31 四','17–23°C','多雲，白天舒適，入夜起冷空氣南下、可能有雨','白天長袖＋薄外套；晚上頂樓要站著吹風，加防風保暖外套'],
-  ['1/1 五','16–20°C','轉冷，可能有陣雨','長袖＋毛衣或刷毛＋外套，帶傘，穿好走防滑的鞋'],
-  ['1/2 六','13–18°C','多雲偏冷','毛衣＋厚外套，傍晚西湖風大，加圍巾'],
-  ['1/3 日・下龍灣','14–16°C','多雲，海上風大，可能是最冷的一天','發熱衣＋毛衣＋防風羽絨，帶圍巾、毛帽；划船備一雙替換襪子'],
-  ['1/4 一','14–17°C','多雲','毛衣＋外套']
+  ['12/31 四','16–24°C','白天多雲、舒適；入夜冷空氣南下，深夜可能下雨','白天長袖＋薄外套；晚上頂樓派對要站著吹風，換防風防潑水的保暖外套'],
+  ['1/1 五','18–20°C','多雲有陣雨，整天在古城走路','長袖＋薄毛衣＋防水外套，帶折疊傘，穿防滑好走的鞋'],
+  ['1/2 六','16–20°C','多雲有陣雨，傍晚湖邊風大，夕陽可能被雲擋住','毛衣＋防風外套，帶折疊傘和圍巾'],
+  ['1/3 日・下龍灣','14–16°C','不太下雨但陰冷，海上陣風約 27 公里／小時，整趟最冷','發熱衣＋毛衣＋防風羽絨，加圍巾、毛帽；划船準備替換襪子和防水袋'],
+  ['1/4 一','14–17°C','多雲、早上偏冷，不太會下雨','毛衣＋外套；回台灣的班機也穿這套']
  ],
  notes:[
   ['Grand Mercure','原價每間每晚 $7,200，用 12,000 點折抵後為 $5,082，省了 $8,759。早餐在 2 樓 06:00–10:30；16 樓有 24 小時健身房、06:00–21:00 泳池和 15:30–23:30 天空酒吧。'],
@@ -408,8 +423,8 @@ function renderPrep(){
   const sum=PREP.cash.reduce((a,c)=>a+c[2],0), n=x=>x.toLocaleString('en-US'), tw=x=>'約 NT$'+n(Math.round(x/VND_PER_TWD/10)*10);
   h+=`<div class="sec">現金預估（每人）</div><div class="card"><table class="cost">`+PREP.cash.map(([a,b,c])=>`<tr><td>${esc(a)}${b?`<small class="d">${esc(b)}</small>`:''}</td><td>${n(c)} VND</td></tr>`).join('')
     +`<tr><td><b>每人合計</b></td><td>${n(sum)} VND<small class="d">${tw(sum)}</small></td></tr><tr><td><b>4 人合計</b></td><td>${n(sum*4)} VND<small class="d">${tw(sum*4)}</small></td></tr></table></div>
-    <p class="note">金額為估算，不含 Grab 車資。也未含可望刷卡或掛房帳的項目：Tầm Vị、Pizza 4P’s、Sunset Bar、The Haflington、Vivu Sky Bar。如果兩家按摩都能刷卡，每人帶約 235 萬 VND 就夠。</p>`;
-  h+=`<div class="sec">天氣與穿著（12/28 更新）</div><div class="card"><table class="cost">`+PREP.weather.map(([a,b,c,e])=>`<tr><td><b>${esc(a)}</b><small class="d">${esc(c)}</small><small class="d">👕 ${esc(e)}</small></td><td>${esc(b)}</td></tr>`).join('')+`</table></div><p class="note">越南媒體預報 12/31 晚到 1/1 有一波強冷空氣，實際可能比表上更冷。出發前一晚請再查一次。</p>`;
+    <p class="note">金額為估算，不含 Grab 車資。也未含可望刷卡或掛房帳的項目：Tầm Vị、Pizza 4P’s、Sunset Bar、The Haflington、Vivu Sky Bar。如果兩家按摩和 Chops 都刷卡，每人帶約 235 萬 VND 就夠。</p>`;
+  h+=`<div class="sec">天氣與穿著（12/29 更新）</div><div class="card"><table class="cost">`+PREP.weather.map(([a,b,c,e])=>`<tr><td><b>${esc(a)}</b><small class="d">${esc(c)}</small><small class="d">👕 ${esc(e)}</small></td><td>${esc(b)}</td></tr>`).join('')+`</table></div><p class="note">河內 12/31–1/3 參考越南氣象單位對還劍湖一帶的預報，1/4 和下龍灣參考一般天氣預報。各家對 1/1、1/2 的雨勢看法不同，雨具請一定要帶。出發前一晚再查一次。</p>`;
   h+=`<div class="sec">住宿與實用資訊</div><div class="card"><table class="cost">`+PREP.notes.map(([a,b])=>`<tr><td><b>${esc(a)}</b><br><span style="font-weight:400;color:#555">${esc(b)}</span></td><td></td></tr>`).join('')+`</table></div>`;
   return h;
 }
